@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resume Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<style>
+    
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+  body { background:#f4f6f9; color:#1f2937; }
+
+  header { display:flex; justify-content:space-between; align-items:center; padding:20px 60px; background:white; box-shadow:0 2px 10px rgba(0,0,0,0.05); position:relative; }
+  .logo { display:flex; align-items:center; gap:10px; }
+  .logo-box { width:28px; height:28px; background:#3b82f6; border-radius:4px; }
+  .logo h2 { font-weight:600; }
+  .menu { font-size:28px; cursor:pointer; user-select:none; position:relative; }
+  .dropdown { display:none; position:absolute; top:60px; right:60px; background:white; border-radius:8px; box-shadow:0 5px 15px rgba(0,0,0,0.1); overflow:hidden; z-index:10; }
+  .dropdown a { display:block; padding:12px 20px; text-decoration:none; color:#1f2937; font-weight:500; transition:background 0.2s; }
+  .dropdown a:hover { background:#f4f6f9; }
+
+  .hero { text-align:center; padding:80px 20px; }
+  .hero h1 { font-size:48px; font-weight:700; margin-bottom:20px; }
+  .hero h1 span { color:#3b82f6; }
+  .hero p { font-size:18px; color:#6b7280; margin-bottom:30px; }
+  .btn { display:inline-block; padding:15px 40px; border-radius:8px; font-size:18px; font-weight:600; text-decoration:none; margin:10px; }
+  .primary { background:#3b82f6; color:white; }
+  .secondary { background:#dbeafe; color:#2563eb; }
+
+  .stats { text-align:center; padding:40px 20px; }
+  .stats h2 { font-size:42px; color:#3b82f6; }
+  .stats p { font-size:22px; margin-top:10px; }
+
+  #resume-preview { background:#ffffff; padding:30px; border-radius:12px; min-height:400px; transition:0.3s ease; }
+  .resume-header { margin-bottom:15px; }
+  .resume-header h2 { font-size:26px; margin-bottom:6px; }
+  .contact-info { font-size:14px; color:#555; }
+  .section-line { border:none; border-top:2px solid black; margin:15px 0; }
+  .resume-body h3 { font-size:18px; margin-bottom:8px; }
+  .resume-body p { font-size:14px; line-height:1.6; }
+.photo-container {
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid #3b82f6;
+  background:#f3f4f6;
+}
+
+.photo-container img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+  #resume-preview.classic { font-family: Arial, sans-serif; color:#1f2937; text-align:left; }
+  #resume-preview.modern { font-family:'Inter', sans-serif; color:#2563eb; text-align:center; }
+  #resume-preview.traditional { font-family: Georgia, serif; color:#000; text-align:left; text-transform:uppercase; }
+  #resume-preview.professional { font-family:'Times New Roman', serif; color:#111; border-bottom:3px solid black; padding-bottom:10px; }
+
+  .features { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px; padding:60px; }
+  .card { background:white; padding:30px; border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.05); text-align:center; }
+  .card img { width:60px; margin-bottom:15px; }
+  .card h3 { margin-bottom:10px; }
+  .card p { color:#6b7280; font-size:14px; }
+
+  .align-center { text-align:center; padding:60px 20px; }
+  .align-center img { width:80%; max-width:700px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.1); }
+
+  #templates-section, #about-section, #resume-builder-section, #account-section { display:none; padding:40px 20px; }
+  .templates-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:30px; max-width:1200px; margin:0 auto; }
+  .template-card { background:white; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.1); overflow:hidden; cursor:pointer; transition:transform 0.2s ease; display:flex; flex-direction:column; }
+  .template-card:hover { transform:translateY(-5px); }
+  .template-card.selected { border:3px solid #3b82f6; transform:translateY(-5px); }
+  .template-image { width:100%; height:180px; object-fit:contain; background:#fff; }
+  .template-info { padding:15px 20px; text-align:center; }
+  .template-info h3 { margin-bottom:5px; font-size:20px; }
+  .template-info .formats { color:#2563eb; font-weight:600; font-size:14px; }
+
+  .container { display:flex; flex-wrap:wrap; gap:40px; justify-content:center; }
+  .form-section, .preview-section { background:white; padding:30px; border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.05); width:400px; max-width:100%; }
+  .form-group { margin-bottom:15px; }
+  .form-group label { display:block; margin-bottom:5px; font-weight:600; }
+  .form-group input, .form-group textarea { width:100%; padding:10px; border:1px solid #d1d5db; border-radius:6px; }
+  .form-group textarea { resize:none; }
+  button#download-pdf, button#register-btn, button#login-btn { padding:12px 25px; border:none; border-radius:8px; font-size:16px; font-weight:600; cursor:pointer; background:#3b82f6; color:white; margin-top:10px; width:100%; }
+
+  footer { text-align:center; padding:20px; background:white; margin-top:40px; color:#6b7280; }
+
+  @media(max-width:768px){ .hero h1{ font-size:32px; } header{ padding:15px 20px; } .dropdown{ right:20px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-box"></div>
+    <h2>RESUME BUILDER</h2>
+  </div>
+  <div class="menu" id="menu-icon">
+    ☰
+    <div class="dropdown" id="dropdown-menu">
+      <a href="#" id="about-link">About Us</a>
+      <a href="#" id="account-link">Account</a>
+      <a href="#" id="templates-link">Templates</a>
+      <a href="#" id="create-link">Create Resume</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="hero-section">
+  <h1>This resume builder gets you <span>an interview</span></h1>
+  <p>Only 2% of resumes win. Yours will be one of them.</p>
+  <a href="#" class="btn primary" id="hero-create-btn">Create my resume</a>
+  <a href="#" class="btn secondary">Upload my resume</a>
+</section>
+
+<div class="align-center" id="preview-section">
+  <img src="https://thumbs.dreamstime.com/b/resume-laptop-glasses-pen-coffee-cup-wood-desk-top-view-copy-space-236945140.jpg" alt="Resume Preview" />
+</div>
+
+<section class="stats" id="stats-section">
+  <h2>61,416</h2>
+  <p>resumes created today</p>
+</section>
+
+<section class="features" id="features-section">
+  <div class="card">
+    <img src="https://img.icons8.com/fluency/96/sparkling.png" />
+    <h3>A draft in 10 mins</h3>
+    <p>The AI builder is 10x faster than doing on your own.</p>
+  </div>
+  <div class="card">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.TmBK87LK62EHPkQDWnPoHgHaJk?pid=Api&P=0&h=180" />
+    <h3>Zero mistakes</h3>
+    <p>Don't stress over typos; you'll sound great!</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/fluency/96/target.png" />
+    <h3>ATS templates</h3>
+    <p>Your resume will be 100% compliant.</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/fluency/96/money.png" />
+    <h3>Get paid 7% more</h3>
+    <p>We help you stand out & increase salary chances.</p>
+  </div>
+</section>
+
+<section id="templates-section">
+  <h2>Select a Template</h2>
+  <div class="templates-grid">
+    <div class="template-card">
+      <img class="template-image" src="https://tse2.mm.bing.net/th/id/OIP.RAewJ4FGlr5CcdHz6noSdQHaJ4?pid=Api&P=0&h=180" alt="Classic Template" />
+      <div class="template-info"><h3>Classic</h3><div class="formats">PDF • DOCX</div></div>
+    </div>
+    <div class="template-card">
+      <img class="template-image" src="https://tse4.mm.bing.net/th/id/OIP.P_yh2-RtT9jAFRJYCrIOqQHaHa?pid=Api&P=0&h=180" alt="Traditional Template" />
+      <div class="template-info"><h3>Traditional</h3><div class="formats">PDF • DOCX</div></div>
+    </div>
+    <div class="template-card">
+      <img class="template-image" src="https://tse4.mm.bing.net/th/id/OIP.2rsh9xXS9PfnCOkFonNADwHaKg?pid=Api&P=0&h=180" alt="Modern Template" />
+      <div class="template-info"><h3>Modern</h3><div class="formats">PDF • DOCX</div></div>
+    </div>
+    <div class="template-card">
+      <img class="template-image" src="https://tse3.mm.bing.net/th/id/OIP.Gm9bI-lonNjLu2X9WYFJlQHaKe?pid=Api&P=0&h=180" alt="Professional Template" />
+      <div class="template-info"><h3>Professional</h3><div class="formats">PDF • DOCX</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="resume-builder-section">
+  <h2>Create Your Resume</h2>
+  <div class="container">
+    <div class="form-section">
+      <h2>Personal Details</h2>
+      <div class="form-group">
+        <label>Profile Photo</label>
+        <input type="file" id="profile-photo" accept="image/*">
+      </div>
+      <div class="form-group">
+        <label for="full-name">Full Name</label>
+        <input type="text" id="full-name" placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" placeholder="+1 234 567 890">
+      </div>
+      <div class="form-group">
+        <label for="summary">Professional Summary</label>
+        <textarea id="summary" rows="4" placeholder="Brief about yourself..."></textarea>
+      </div>
+      
+<div class="form-group"><label>Upload Experience File</label><input type="file" id="experience-file"></div>
+<div class="form-group"><label>Upload Degree File</label><input type="file" id="degree-file"></div>
+<div class="form-group"><label>Upload Certificate File</label><input type="file" id="certificate-file"></div>
+
+      <div class="templates-grid">
+        <div class="template-card">
+          <img class="template-image" src="https://tse4.mm.bing.net/th/id/OIP.2rsh9xXS9PfnCOkFonNADwHaKg?pid=Api&P=0&h=180" alt="Modern Template" />
+          <div class="template-info"><h3>Modern</h3><div class="formats">PDF • DOCX</div></div>
+        </div>
+        <div class="template-card">
+          <img class="template-image" src="https://tse4.mm.bing.net/th/id/OIP.P_yh2-RtT9jAFRJYCrIOqQHaHa?pid=Api&P=0&h=180" alt="Traditional Template" />
+          <div class="template-info"><h3>Traditional</h3><div class="formats">PDF • DOCX</div></div>
+        </div>
+        <div class="template-card">
+          <img class="template-image" src="https://tse3.mm.bing.net/th/id/OIP.Gm9bI-lonNjLu2X9WYFJlQHaKe?pid=Api&P=0&h=180" alt="Professional Template" />
+          <div class="template-info"><h3>Professional</h3><div class="formats">PDF • DOCX</div></div>
+        </div>
+      </div>
+    
+
+      <button id="download-pdf">Save as PDF</button>
+
+    <div class="preview-section" id="resume-preview">
+        <div class="resume-header">
+        <div class="photo-container">
+          <img id="preview-photo" src="">
+        </div>
+      <h2 id="preview-name">Full Name</h2>
+      <p id="preview-email">Email</p>
+      <p id="preview-phone">Phone</p>
+      <p id="preview-summary">Professional Summary</p>
+      <div class="separator"></div>
+
+<h3>Experience File:</h3>
+<p id="preview-experience-file">No file selected</p>
+
+<h3>Degree File:</h3>
+<p id="preview-degree-file">No file selected</p>
+
+<h3>Certificate File:</h3>
+<p id="preview-certificate-file">No file selected</p>
+</div>
+
+</div>
+</section>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Resume Builder. All rights reserved.
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+  // Menu toggle
+  const menuIcon = document.getElementById('menu-icon');
+  const dropdownMenu = document.getElementById('dropdown-menu');
+  menuIcon.addEventListener('click', ()=> {
+    dropdownMenu.style.display = dropdownMenu.style.display === 'block' ? 'none':'block';
+  });
+  document.addEventListener('click', e=> { if(!menuIcon.contains(e.target)) dropdownMenu.style.display='none'; });
+
+  // Section navigation
+  const heroSection = document.getElementById('hero-section');
+  const previewSectionMain = document.getElementById('preview-section');
+  const statsSection = document.getElementById('stats-section');
+  const featuresSection = document.getElementById('features-section');
+  const templatesSection = document.getElementById('templates-section');
+  const resumeBuilderSection = document.getElementById('resume-builder-section');
+
+  const templatesLink = document.getElementById('templates-link');
+  const heroCreateBtn = document.getElementById('hero-create-btn');
+  const createLink = document.getElementById('create-link');
+
+  function hideAllSections() {
+    heroSection.style.display='none';
+    previewSectionMain.style.display='none';
+    statsSection.style.display='none';
+    featuresSection.style.display='none';
+    templatesSection.style.display='none';
+    resumeBuilderSection.style.display='none';
+    dropdownMenu.style.display='none';
+  }
+
+  templatesLink.addEventListener('click', e=>{ e.preventDefault(); hideAllSections(); templatesSection.style.display='block'; });
+  heroCreateBtn.addEventListener('click', e=>{ e.preventDefault(); hideAllSections(); resumeBuilderSection.style.display='block'; });
+  createLink.addEventListener('click', e=>{ e.preventDefault(); hideAllSections(); resumeBuilderSection.style.display='block'; });
+
+  // Template selection + live preview
+  const templateCards = document.querySelectorAll('.template-card');
+  const resumePreview = document.getElementById('resume-preview');
+
+  function clearSelectedTemplates() { templateCards.forEach(card=>card.classList.remove('selected')); }
+
+  templateCards.forEach(card => {
+    card.addEventListener('click', ()=>{
+      resumePreview.className = 'preview-section';
+      const templateName = card.querySelector('h3').textContent.toLowerCase();
+      resumePreview.classList.add(templateName);
+      clearSelectedTemplates();
+      card.classList.add('selected');
+      console.log(`${templateName} template selected!`);
+    });
+  });
+  // Profile Photo Upload
+const profilePhotoInput = document.getElementById('profile-photo');
+const previewPhoto = document.getElementById('preview-photo');
+
+profilePhotoInput.addEventListener('change', function() {
+  const file = this.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      previewPhoto.src = e.target.result;
+      localStorage.setItem('profile-photo', e.target.result);
+    }
+    reader.readAsDataURL(file);
+  }
+});
+
+  // Live preview of personal details
+  const fullName = document.getElementById('full-name');
+  const email = document.getElementById('email');
+  const phone = document.getElementById('phone');
+  const summary = document.getElementById('summary');
+  const previewName = document.getElementById('preview-name');
+  const previewEmail = document.getElementById('preview-email');
+  const previewPhone = document.getElementById('preview-phone');
+  const previewSummary = document.getElementById('preview-summary');
+
+  fullName.addEventListener('input', ()=> previewName.textContent = fullName.value || 'Full Name');
+  email.addEventListener('input', ()=> previewEmail.textContent = email.value || 'Email');
+  phone.addEventListener('input', ()=> previewPhone.textContent = phone.value || 'Phone');
+  summary.addEventListener('input', ()=> previewSummary.textContent = summary.value || 'Professional Summary');
+function filePreview(inputId,previewId){
+document.getElementById(inputId).addEventListener("change",function(){
+const file=this.files[0];
+document.getElementById(previewId).textContent=file?file.name:"No file selected";
+});
+}
+
+filePreview("experience-file","preview-experience-file");
+filePreview("degree-file","preview-degree-file");
+filePreview("certificate-file","preview-certificate-file");
+ // Save as PDF
+  document.getElementById('download-pdf').addEventListener('click', () => {
+  const element = document.getElementById('resume-preview');
+
+  // Check if the resume has at least a name
+  const fileName = (document.getElementById('full-name').value || 'resume') + ".pdf";
+
+  const opt = {
+    margin:       0.5,
+    filename:     fileName,
+    image:        { type: 'jpeg', quality: 0.98 },
+    html2canvas:  { scale: 2, logging: true, scrollY: 0 },
+    jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+  };
+
+  // Generate PDF
+  html2pdf().set(opt).from(element).save();
+});
+
+</script>
+  </div>
+
+</body>
+</html>
